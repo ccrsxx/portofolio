@@ -1,10 +1,15 @@
-import type {
-  Blog,
-  Content,
-  ContentType,
-  PathContentType,
-  Project
+import {
+  contentFrontmatterSchema,
+  projectFrontmatterSchema,
+  type Blog,
+  type Content,
+  type ContentFrontmatter,
+  type ContentType,
+  type PathContentType,
+  type Project,
+  type ProjectFrontmatter
 } from '@/lib/types/contents';
+import { z } from 'zod';
 import { getContentFiles } from './contents';
 import {
   convertPathContentToContentType,
@@ -56,12 +61,10 @@ export async function getAllContents<T extends PathContentType>(
   return contents;
 }
 
-export type SlugContentMeta = Omit<Content, 'slug' | 'readTime'>;
-
 export type SlugContentMarkdown = () => React.JSX.Element;
 
 export type SlugContent = {
-  meta: SlugContentMeta;
+  meta: ContentFrontmatter | ProjectFrontmatter;
   Markdown: SlugContentMarkdown;
 };
 
@@ -69,31 +72,23 @@ export async function getSlugContent(
   type: PathContentType,
   slug: string
 ): Promise<SlugContent> {
-  if (type === 'blog') {
-    const { meta } = (await import(`@/contents/blog/${slug}`)) as {
-      meta: SlugContentMeta;
-    };
+  const { frontmatter, default: Markdown } = (await import(
+    `@/contents/${type}/${slug}.mdx`
+  )) as { frontmatter?: unknown; default: SlugContentMarkdown };
 
-    const { default: Markdown } = (await import(
-      `@/contents/blog/${slug}.mdx`
-    )) as {
-      default: SlugContentMarkdown;
-    };
+  const schema =
+    type === 'blog' ? contentFrontmatterSchema : projectFrontmatterSchema;
 
-    return { meta, Markdown };
-  } else {
-    const { meta } = (await import(`@/contents/projects/${slug}`)) as {
-      meta: SlugContentMeta;
-    };
+  const result = schema.safeParse(frontmatter);
+  const contentPath = `src/contents/${type}/${slug}.mdx`;
 
-    const { default: Markdown } = (await import(
-      `@/contents/projects/${slug}.mdx`
-    )) as {
-      default: SlugContentMarkdown;
-    };
-
-    return { meta, Markdown };
+  if (!result.success) {
+    throw new Error(
+      `Invalid frontmatter in ${contentPath}:\n${z.prettifyError(result.error)}`
+    );
   }
+
+  return { meta: result.data, Markdown };
 }
 
 /**

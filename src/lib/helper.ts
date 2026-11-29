@@ -33,13 +33,7 @@ export function removeContentExtension(content: string): string {
  * Returns an array of unique tags from the contents.
  */
 export function getContentTags(contents: Blog[]): string[] {
-  const validTags = contents.flatMap(({ tags }) =>
-    tags.split(',').map((tag) => tag.trim())
-  );
-
-  const uniqueTags = Array.from(new Set(validTags));
-
-  return uniqueTags;
+  return Array.from(new Set(contents.flatMap(({ tags }) => tags)));
 }
 
 export type BookmarkTagWithCount = {

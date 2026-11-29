@@ -16,7 +16,12 @@ export async function getContentReadTime(
 
   const fileContent = await readFile(contentPath, 'utf8');
 
-  const { text } = readingTime(fileContent);
+  const body = fileContent.replace(
+    /^\uFEFF?---[ \t]*\r?\n(?:[^\n]*\n)*?---[ \t]*(?:\r?\n|$)/,
+    ''
+  );
+
+  const { text } = readingTime(body);
 
   return text;
 }

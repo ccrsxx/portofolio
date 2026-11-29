@@ -6,6 +6,8 @@ import rehypePrettyCode, {
   type Options as RehypePrettyCodeOptions
 } from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
+import remarkFrontmatter from 'remark-frontmatter';
+import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 
@@ -42,10 +44,7 @@ const rehypePrettyCodeOptions: RehypePrettyCodeOptions = {
 const withMDX = nextMDX({
   extension: /\.mdx?$/,
   options: {
-    // If you use remark-gfm, you'll need to use next.config.mjs
-    // as the package is ESM only
-    // https://github.com/remarkjs/remark-gfm#install
-    remarkPlugins: [],
+    remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter],
     rehypePlugins: [
       rehypeSlug,
       [rehypeAutolinkHeadings, rehypeAutolinkHeadingsOptions],

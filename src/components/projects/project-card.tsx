@@ -8,8 +8,11 @@ export function ProjectCard({
   slug,
   tags,
   title,
-  banner,
-  description
+  bannerSrc,
+  bannerAlt,
+  description,
+  bannerWidth,
+  bannerHeight
 }: Omit<Project, 'readTime' | 'publishedAt'>): React.JSX.Element {
   return (
     <article className='grid' key={title}>
@@ -20,9 +23,10 @@ export function ProjectCard({
         <MorphTransition name={`post-image-${slug}`}>
           <Image
             className='mt-3 h-36 w-full rounded object-cover'
-            src={banner}
-            alt={title}
-            placeholder='blur'
+            src={bannerSrc}
+            alt={bannerAlt ?? title}
+            width={bannerWidth}
+            height={bannerHeight}
           />
         </MorphTransition>
         <p className='animated-underline mt-2 w-fit'>See more →</p>

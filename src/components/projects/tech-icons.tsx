@@ -18,12 +18,10 @@ import {
 } from 'react-icons/si';
 import { Tooltip } from '../ui/tooltip';
 
-export function TechIcons({ tags }: { tags: string }): React.JSX.Element {
-  const techsArray = tags.split(',');
-
+export function TechIcons({ tags }: { tags: string[] }): React.JSX.Element {
   return (
     <ul className='mt-2 flex gap-2 [&>li:first-child>div]:[position-area:top_span-right]'>
-      {techsArray.map((tech) => {
+      {tags.map((tech) => {
         const { name, Icon } = techList[tech];
 
         return (

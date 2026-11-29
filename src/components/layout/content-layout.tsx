@@ -22,9 +22,16 @@ type ContentLayoutProps = {
   contentSlugProps: ContentSlugProps;
   meta: Pick<
     Content,
-    'title' | 'tags' | 'publishedAt' | 'description' | 'banner'
+    | 'tags'
+    | 'title'
+    | 'bannerSrc'
+    | 'bannerAlt'
+    | 'bannerLink'
+    | 'publishedAt'
+    | 'description'
+    | 'bannerWidth'
+    | 'bannerHeight'
   > &
-    Pick<Blog, 'bannerAlt' | 'bannerLink'> &
     Pick<Project, 'link' | 'github' | 'youtube' | 'category'>;
 };
 
@@ -33,7 +40,16 @@ export function ContentLayout({
   children,
   contentSlugProps
 }: ContentLayoutProps): React.JSX.Element {
-  const { title, publishedAt, banner, bannerAlt, bannerLink } = meta;
+  const {
+    title,
+    bannerSrc,
+    bannerAlt,
+    bannerLink,
+    publishedAt,
+    bannerWidth,
+    bannerHeight
+  } = meta;
+
   const { type, slug, readTime, lastUpdatedAt, suggestedContents } =
     contentSlugProps;
 
@@ -41,17 +57,19 @@ export function ContentLayout({
 
   const contentIsBlog = type === 'blog';
 
-  const githubCommitHistoryUrl = `https://github.com/ccrsxx/portofolio/commits/main/src/contents/${parsedType}/${slug}.mdx`;
   const githubContentUrl = `https://github.com/ccrsxx/portofolio/blob/main/src/contents/${parsedType}/${slug}.mdx`;
+  const githubCommitHistoryUrl = `https://github.com/ccrsxx/portofolio/commits/main/src/contents/${parsedType}/${slug}.mdx`;
 
   return (
     <main className='pt-0'>
       <MorphTransition name={`post-image-${slug}`}>
         <ImagePreview
-          className='max-h-112 object-cover'
-          wrapperClassName='mt-0.5'
-          src={banner}
+          className='max-h-112 w-full object-cover'
+          wrapperClassName='mt-0.5 w-full overflow-hidden'
+          src={bannerSrc}
           alt={bannerAlt ?? title}
+          width={bannerWidth}
+          height={bannerHeight}
           customLink={bannerLink}
         />
       </MorphTransition>

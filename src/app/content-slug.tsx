@@ -27,7 +27,7 @@ export async function generateSlugMetadata(
   const article: ArticleMeta = {
     type,
     tags: meta.tags,
-    banner: meta.banner,
+    bannerSrc: meta.bannerSrc,
     publishedAt: meta.publishedAt,
     lastUpdatedAt: contentSlugProps.lastUpdatedAt
   };

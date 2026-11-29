@@ -17,18 +17,18 @@ export function BlogCard({
   slug,
   tags,
   title,
-  banner,
   readTime,
+  bannerSrc,
   bannerAlt,
+  bannerWidth,
   publishedAt,
   description,
+  bannerHeight,
   views: _views,
   bannerLink: _bannerLink,
   isTagSelected
 }: BlogCardProps): React.JSX.Element {
   bannerAlt ??= title;
-
-  const techTags = tags.split(',');
 
   return (
     <article className='grid'>
@@ -37,14 +37,15 @@ export function BlogCard({
           <MorphTransition name={`post-image-${slug}`}>
             <Image
               className='h-36 w-full rounded-t-md object-cover'
-              src={banner}
+              src={bannerSrc}
               alt={bannerAlt}
               title={bannerAlt}
-              placeholder='blur'
+              width={bannerWidth}
+              height={bannerHeight}
             />
           </MorphTransition>
           <ul className='absolute bottom-0 flex w-full justify-end gap-2 p-2'>
-            {techTags.map((tag) => (
+            {tags.map((tag) => (
               <ContentTag className='opacity-80' tag='li' key={tag}>
                 {isTagSelected && isTagSelected(tag) ? (
                   <Accent>{tag}</Accent>

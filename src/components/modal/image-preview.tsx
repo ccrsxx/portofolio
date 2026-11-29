@@ -3,12 +3,17 @@ import { Loading } from '@/components/ui/loading';
 import { preventBubbling } from '@/lib/helper';
 import { useModal } from '@/lib/hooks/use-modal';
 import { clsx } from 'clsx';
-import Image, { type ImageProps, type StaticImageData } from 'next/image';
+import Image from 'next/image';
 import { useState } from 'react';
 import { Modal } from './modal';
 
-type ImagePreviewProps = Omit<ImageProps, 'src'> & {
-  src: StaticImageData | string;
+type ImagePreviewProps = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  tabIndex?: number;
+  className?: string;
   customLink?: string;
   wrapperClassName?: string;
 };
@@ -23,21 +28,12 @@ export function ImagePreview({
   customLink,
   wrapperClassName
 }: ImagePreviewProps): React.JSX.Element {
-  const imageFromStringURL = typeof src === 'string';
-
-  const [loading, setLoading] = useState(imageFromStringURL);
-
+  const [loading, setLoading] = useState(true);
   const { open, openModal, closeModal } = useModal();
 
   const handleLoadingComplete = (): void => setLoading(false);
 
-  const imageLink = imageFromStringURL ? src : src.src;
-
-  const imageIsGif = imageFromStringURL || imageLink.endsWith('.gif');
-
-  const placeholder: ImageProps['placeholder'] = imageIsGif ? 'empty' : 'blur';
-
-  customLink ??= imageLink;
+  customLink ??= src;
 
   return (
     <>
@@ -47,23 +43,13 @@ export function ImagePreview({
         ) : (
           <div className='relative mx-2'>
             <div className='group relative'>
-              {imageFromStringURL ? (
-                <Image
-                  className='w-fit rounded-md object-contain max-h-[80vh]'
-                  src={src}
-                  alt={alt}
-                  width={width}
-                  height={height}
-                  placeholder={placeholder}
-                />
-              ) : (
-                <Image
-                  className='w-fit rounded-md object-contain max-h-[80vh]'
-                  src={src}
-                  alt={alt}
-                  placeholder={placeholder}
-                />
-              )}
+              <Image
+                className='max-h-[80vh] w-auto max-w-full rounded-md'
+                src={src}
+                alt={alt}
+                width={width}
+                height={height}
+              />
               <a
                 className='bg-background/40 text-foreground/80 hover:bg-accent-main! focus-visible:bg-accent-main! 
                            absolute right-0 bottom-0 mx-2 mb-2 translate-y-4 rounded-md px-2 py-1 text-sm opacity-0 outline-hidden 
@@ -99,24 +85,14 @@ export function ImagePreview({
         tabIndex={tabIndex}
         onClick={openModal}
       >
-        {imageFromStringURL ? (
-          <LazyImage
-            className={clsx('mx-auto cursor-pointer rounded-md', className)}
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            placeholder={placeholder}
-            onLoad={handleLoadingComplete}
-          />
-        ) : (
-          <Image
-            className={clsx('mx-auto cursor-pointer rounded-md', className)}
-            src={src}
-            alt={alt}
-            placeholder={placeholder}
-          />
-        )}
+        <LazyImage
+          className={clsx('mx-auto cursor-pointer rounded-md', className)}
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          onLoad={handleLoadingComplete}
+        />
       </button>
     </>
   );

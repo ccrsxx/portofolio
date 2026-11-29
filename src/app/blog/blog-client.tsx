@@ -33,7 +33,9 @@ export function BlogClient({ tags, blog }: BlogClientProps): React.JSX.Element {
   const filteredPosts = blog.filter(({ title, description, tags }) => {
     const isTitleMatch = textIncludes(title, search);
     const isDescriptionMatch = textIncludes(description, search);
-    const isTagsMatch = splittedSearch.every((tag) => tags.includes(tag));
+    const isTagsMatch = splittedSearch.every((term) =>
+      tags.some((tag) => tag.includes(term))
+    );
 
     return isTitleMatch || isDescriptionMatch || isTagsMatch;
   });

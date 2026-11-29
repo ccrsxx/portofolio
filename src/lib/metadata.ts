@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 
 export type ArticleMeta = Pick<
   Content,
-  'tags' | 'banner' | 'publishedAt' | 'lastUpdatedAt'
+  'tags' | 'bannerSrc' | 'publishedAt' | 'lastUpdatedAt'
 > & {
   type: PathContentType;
 };
@@ -38,12 +38,14 @@ export function generatePageMetadata({
   ogImageQuery.set('description', description ?? 'Description');
 
   if (article) {
-    ogImageQuery.set('type', article.type);
-    ogImageQuery.set('article', 'true');
-    ogImageQuery.set(
-      'image',
-      frontendEnv.NEXT_PUBLIC_URL + article.banner?.src
+    const { href: imageUrl } = new URL(
+      article.bannerSrc,
+      frontendEnv.NEXT_PUBLIC_URL
     );
+
+    ogImageQuery.set('type', article.type);
+    ogImageQuery.set('image', imageUrl);
+    ogImageQuery.set('article', 'true');
   }
 
   const ogImageUrl = `${frontendEnv.NEXT_PUBLIC_BACKEND_URL}/og?${ogImageQuery.toString()}`;
@@ -82,7 +84,7 @@ export function generatePageMetadata({
         modifiedTime: article.lastUpdatedAt,
         authors: ['Risal Amin'],
         section: 'Programming',
-        tags: article.tags?.split(',').map((tag) => tag.trim())
+        tags: article.tags
       })
     }
   };

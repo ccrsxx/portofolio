@@ -1,27 +1,43 @@
-import type { StaticImageData } from 'next/image';
+import { z } from 'zod';
 
-export type Content = {
-  tags: string;
+export const contentFrontmatterSchema = z.strictObject({
+  tags: z.array(z.string().trim().min(1)),
+  title: z.string().trim().min(1),
+  description: z.string().trim().min(1),
+  publishedAt: z.iso.date(),
+  bannerSrc: z
+    .string()
+    .regex(/^\/assets\/(?:[\w-]+\/)*[\w-][\w.-]*\.(?:avif|jpe?g|png|webp)$/i, {
+      error: 'Expected an AVIF, JPEG, PNG, or WebP path starting with /assets/'
+    }),
+  bannerWidth: z.int().positive(),
+  bannerHeight: z.int().positive(),
+  bannerAlt: z.string().optional(),
+  bannerLink: z.url().optional()
+});
+
+export const projectFrontmatterSchema = contentFrontmatterSchema.extend({
+  category: z.string().optional(),
+  github: z.url().optional(),
+  link: z.url().optional(),
+  youtube: z.url().optional()
+});
+
+export type ContentFrontmatter = z.infer<typeof contentFrontmatterSchema>;
+
+export type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
+
+type DerivedContentFields = {
   slug: string;
-  title: string;
-  banner: StaticImageData;
   readTime: string;
-  description: string;
-  publishedAt: string;
   lastUpdatedAt?: string;
 };
 
-export type Blog = Content & {
-  bannerAlt?: string;
-  bannerLink?: string;
-};
+export type Content = ContentFrontmatter & DerivedContentFields;
 
-export type Project = Content & {
-  link?: string;
-  github?: string;
-  youtube?: string;
-  category?: string;
-};
+export type Blog = Content;
+
+export type Project = ProjectFrontmatter & DerivedContentFields;
 
 export const CONTENT_TYPES = ['blog', 'project'] as const;
 
