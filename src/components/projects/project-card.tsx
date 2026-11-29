@@ -28,6 +28,7 @@ export function ProjectCard({
             alt={bannerAlt ?? title}
             width={bannerWidth}
             height={bannerHeight}
+            disableAnimation
           />
         </MorphTransition>
         <p className='animated-underline mt-2 w-fit'>See more →</p>

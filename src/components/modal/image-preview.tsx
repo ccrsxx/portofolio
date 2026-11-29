@@ -16,6 +16,7 @@ type ImagePreviewProps = {
   className?: string;
   customLink?: string;
   wrapperClassName?: string;
+  disableAnimation?: boolean;
 };
 
 export function ImagePreview({
@@ -26,7 +27,8 @@ export function ImagePreview({
   tabIndex,
   className,
   customLink,
-  wrapperClassName
+  wrapperClassName,
+  disableAnimation
 }: ImagePreviewProps): React.JSX.Element {
   const [loading, setLoading] = useState(true);
   const { open, openModal, closeModal } = useModal();
@@ -92,6 +94,7 @@ export function ImagePreview({
           alt={alt}
           width={width}
           height={height}
+          disableAnimation={disableAnimation}
           onLoad={handleLoadingComplete}
         />
       </button>

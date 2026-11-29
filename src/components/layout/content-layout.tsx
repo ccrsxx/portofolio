@@ -71,6 +71,7 @@ export function ContentLayout({
           width={bannerWidth}
           height={bannerHeight}
           customLink={bannerLink}
+          disableAnimation
         />
       </MorphTransition>
       <article>

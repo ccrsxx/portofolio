@@ -43,6 +43,7 @@ export function BlogCard({
               title={bannerAlt}
               width={bannerWidth}
               height={bannerHeight}
+              disableAnimation
             />
           </MorphTransition>
           <ul className='absolute bottom-0 flex w-full justify-end gap-2 p-2'>

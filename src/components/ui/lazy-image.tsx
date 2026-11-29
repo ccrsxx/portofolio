@@ -6,6 +6,7 @@ import { type SyntheticEvent, useState } from 'react';
 
 type LazyImageProps = ImageProps & {
   wrapperClassName?: string;
+  disableAnimation?: boolean;
 };
 
 export function LazyImage({
@@ -15,6 +16,7 @@ export function LazyImage({
   height,
   className,
   wrapperClassName,
+  disableAnimation,
   onLoad,
   ...rest
 }: LazyImageProps): React.JSX.Element {
@@ -24,6 +26,14 @@ export function LazyImage({
     onLoad?.(e);
     setLoading(false);
   };
+
+  let additionalAnimationStyle = '';
+
+  if (!disableAnimation) {
+    additionalAnimationStyle = loading
+      ? 'blur-md scale-110'
+      : 'blur-none scale-100';
+  }
 
   return (
     <span className={clsx('block overflow-hidden', wrapperClassName)}>
@@ -35,8 +45,8 @@ export function LazyImage({
           className,
           'duration-500 hover:duration-300',
           loading
-            ? 'blur-md scale-110 bg-border animate-pulse'
-            : 'blur-none scale-100 bg-transparent'
+            ? `${additionalAnimationStyle} bg-border animate-pulse`
+            : `${additionalAnimationStyle} bg-transparent`
         )}
         src={src}
         alt={alt}
