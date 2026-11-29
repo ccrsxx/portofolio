@@ -1,9 +1,9 @@
 import { MorphTransition } from '@/components/transitions/morph-transition';
 import { Accent } from '@/components/ui/accent';
+import { LazyImage } from '@/components/ui/lazy-image';
 import type { BlogWithViews } from '@/lib/api';
 import { formatDate } from '@/lib/format';
 import type { Blog } from '@/lib/types/contents';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ContentTag } from '../ui/content-tag';
 import { BlogStats } from './blog-stats';
@@ -35,8 +35,9 @@ export function BlogCard({
       <Link className='clickable' href={`/blog/${slug}`}>
         <div className='relative'>
           <MorphTransition name={`post-image-${slug}`}>
-            <Image
-              className='h-36 w-full rounded-t-md object-cover'
+            <LazyImage
+              wrapperClassName='rounded-t-md'
+              className='h-36 w-full object-cover'
               src={bannerSrc}
               alt={bannerAlt}
               title={bannerAlt}

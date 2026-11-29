@@ -1,6 +1,12 @@
+'use client';
+
 import { clsx } from 'clsx';
 import Image, { type ImageProps } from 'next/image';
 import { type SyntheticEvent, useState } from 'react';
+
+type LazyImageProps = ImageProps & {
+  wrapperClassName?: string;
+};
 
 export function LazyImage({
   src,
@@ -8,9 +14,10 @@ export function LazyImage({
   width,
   height,
   className,
+  wrapperClassName,
   onLoad,
   ...rest
-}: ImageProps): React.JSX.Element {
+}: LazyImageProps): React.JSX.Element {
   const [loading, setLoading] = useState(true);
 
   const handleLoadingComplete = (e: SyntheticEvent<HTMLImageElement>): void => {
@@ -19,23 +26,25 @@ export function LazyImage({
   };
 
   return (
-    <Image
-      style={{
-        transitionProperty: 'filter, scale, background-color'
-      }}
-      className={clsx(
-        className,
-        'duration-500 hover:duration-300',
-        loading
-          ? 'blur-md scale-110 bg-border animate-pulse'
-          : 'blur-none scale-100 bg-transparent'
-      )}
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      onLoad={handleLoadingComplete}
-      {...rest}
-    />
+    <span className={clsx('block overflow-hidden', wrapperClassName)}>
+      <Image
+        style={{
+          transitionProperty: 'filter, scale, background-color'
+        }}
+        className={clsx(
+          className,
+          'duration-500 hover:duration-300',
+          loading
+            ? 'blur-md scale-110 bg-border animate-pulse'
+            : 'blur-none scale-100 bg-transparent'
+        )}
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        onLoad={handleLoadingComplete}
+        {...rest}
+      />
+    </span>
   );
 }

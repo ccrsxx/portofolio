@@ -40,7 +40,8 @@ export function GuestbookEntry({
     <article className='main-border relative grid grid-cols-[auto_1fr] gap-3 rounded-md p-4'>
       <UnstyledLink className='smooth-tab' href={githubProfileUrl}>
         <LazyImage
-          className='main-border rounded-full transition hover:brightness-75'
+          wrapperClassName='w-fit rounded-full'
+          className='main-border rounded-[inherit] transition hover:brightness-75'
           src={image}
           alt={name}
           width={48}

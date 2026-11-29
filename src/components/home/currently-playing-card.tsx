@@ -112,16 +112,15 @@ export function CurrentlyPlayingCard(
             <div className='grid w-full gap-4'>
               <div className='flex gap-4'>
                 {albumImageUrl && (
-                  <div className='shrink-0'>
-                    <LazyImage
-                      className='main-border size-16 overflow-hidden rounded-md'
-                      title={albumName}
-                      src={albumImageUrl}
-                      alt={albumName as string}
-                      width={64}
-                      height={64}
-                    />
-                  </div>
+                  <LazyImage
+                    wrapperClassName='shrink-0 rounded-md'
+                    className='main-border size-16'
+                    title={albumName}
+                    src={albumImageUrl}
+                    alt={albumName as string}
+                    width={64}
+                    height={64}
+                  />
                 )}
                 <div className='flex h-full min-w-0 flex-1 flex-col justify-between'>
                   <div className='grid h-full'>

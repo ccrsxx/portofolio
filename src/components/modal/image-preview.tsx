@@ -86,7 +86,8 @@ export function ImagePreview({
         onClick={openModal}
       >
         <LazyImage
-          className={clsx('mx-auto cursor-pointer rounded-md', className)}
+          wrapperClassName='rounded-md'
+          className={clsx('mx-auto cursor-pointer', className)}
           src={src}
           alt={alt}
           width={width}
