@@ -108,15 +108,9 @@ jobs:
         run: |
           cat >> .env << 'EOF'
 
-          INTERNAL_BACKEND_URL=${{ secrets.INTERNAL_BACKEND_URL }}
-
-          NEXT_PUBLIC_URL=${{ secrets.NEXT_PUBLIC_URL }}
-          NEXT_PUBLIC_BACKEND_URL=${{ secrets.NEXT_PUBLIC_BACKEND_URL }}
-          NEXT_PUBLIC_OWNER_BEARER_TOKEN=${{ secrets.NEXT_PUBLIC_OWNER_BEARER_TOKEN }}
-          NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY=${{ secrets.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY }}
-
           GH_TOKEN=${{ secrets.GH_TOKEN }}
           PRIVATE_SECRET_KEY=${{ secrets.PRIVATE_SECRET_KEY }}
+          INTERNAL_BACKEND_URL=${{ secrets.INTERNAL_BACKEND_URL }}
 
           EOF
 
