@@ -64,7 +64,7 @@ export function ContentLayout({
     <main className='pt-0'>
       <MorphTransition name={`post-image-${slug}`}>
         <ImagePreview
-          className='max-h-112 w-full object-cover'
+          className='h-48 w-full object-cover md:h-112'
           wrapperClassName='mt-0.5 w-full'
           src={bannerSrc}
           alt={bannerAlt ?? title}
