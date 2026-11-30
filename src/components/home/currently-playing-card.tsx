@@ -139,7 +139,7 @@ export function CurrentlyPlayingCard(
                         title={artistName}
                       >
                         by{' '}
-                        <cite className='not-italic text-primary'>
+                        <cite className='text-primary not-italic'>
                           {artistName}
                         </cite>
                       </p>
@@ -154,7 +154,7 @@ export function CurrentlyPlayingCard(
                       title={albumName}
                     >
                       on{' '}
-                      <cite className='not-italic text-primary'>
+                      <cite className='text-primary not-italic'>
                         {albumName}
                       </cite>
                     </p>

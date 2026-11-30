@@ -44,7 +44,7 @@ export default async function Statistics(): Promise<React.JSX.Element> {
     <PageTransition>
       <main className='grid min-h-screen content-start gap-6'>
         <header className='grid gap-2'>
-          <h1 className='text-3xl font-bold md:text-5xl animate-enter-y'>
+          <h1 className='animate-enter-y text-3xl font-bold md:text-5xl'>
             <Accent>Statistics</Accent>
           </h1>
           <p className='text-secondary animate-enter-y animate-enter-delay-100'>
@@ -52,19 +52,19 @@ export default async function Statistics(): Promise<React.JSX.Element> {
           </p>
         </header>
         <ul
-          className='grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-4 
-                     animate-enter-y animate-enter-delay-200'
+          className='animate-enter-y animate-enter-delay-200 grid 
+                     grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-4'
         >
           <StatisticsCard {...blogStatistics} />
           <StatisticsCard {...projectsStatistics} />
         </ul>
-        <section className='grid gap-4 animate-enter-y animate-enter-delay-200'>
+        <section className='animate-enter-y animate-enter-delay-200 grid gap-4'>
           <h2 className='text-2xl font-bold capitalize'>Blog</h2>
           <div>
             <Table data={blogData} />
           </div>
         </section>
-        <section className='grid gap-4 animate-enter-y animate-enter-delay-300'>
+        <section className='animate-enter-y animate-enter-delay-300 grid gap-4'>
           <h2 className='text-2xl font-bold capitalize'>Projects</h2>
           <div>
             <Table data={projectsData} />

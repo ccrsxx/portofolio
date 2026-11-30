@@ -94,9 +94,9 @@ export default function ContactClient(): React.JSX.Element {
   const isSubmitDisabled = cloudflareTurnstileStatus !== 'solved';
 
   return (
-    <main className='min-h-screen grid content-start gap-6'>
+    <main className='grid min-h-screen content-start gap-6'>
       <header className='grid gap-2'>
-        <h1 className='text-5xl font-bold animate-enter-y'>
+        <h1 className='animate-enter-y text-5xl font-bold'>
           <Accent>Contact</Accent>
         </h1>
         <p className='text-secondary animate-enter-y animate-enter-delay-100'>
@@ -108,7 +108,7 @@ export default function ContactClient(): React.JSX.Element {
           {feedback.type && (
             <Alert message={feedback.message} variant={feedback.type} />
           )}
-          <div className='flex flex-col md:flex-row gap-4 animate-enter-y animate-enter-delay-200 items-start'>
+          <div className='animate-enter-y animate-enter-delay-200 flex flex-col items-start gap-4 md:flex-row'>
             <Input
               id='name'
               type='text'
@@ -138,8 +138,8 @@ export default function ContactClient(): React.JSX.Element {
             register={register('message')}
           />
           <div
-            className='flex flex-col md:flex-row gap-4 justify-end md:items-start items-end 
-                       animate-enter-y animate-enter-delay-400'
+            className='animate-enter-y animate-enter-delay-400 flex flex-col items-end justify-end gap-4 
+                       md:flex-row md:items-start'
           >
             <Turnstile
               ref={turnstileRef}

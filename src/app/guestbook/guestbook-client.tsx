@@ -26,7 +26,7 @@ export function GuestbookClient({
   return (
     <main className='grid min-h-screen content-start gap-6'>
       <header className='grid gap-2'>
-        <h1 className='text-3xl font-bold md:text-5xl animate-enter-y'>
+        <h1 className='animate-enter-y text-3xl font-bold md:text-5xl'>
           <Accent>Guestbook</Accent>
         </h1>
         <p className='text-secondary animate-enter-y animate-enter-delay-100'>
@@ -39,7 +39,7 @@ export function GuestbookClient({
           <GuestbookForm session={session} />
         </GuestbookCard>
       </section>
-      <ul className='grid gap-4 animate-enter-y animate-enter-delay-300'>
+      <ul className='animate-enter-y animate-enter-delay-300 grid gap-4'>
         <AnimatePresence>
           {guestbook?.length ? (
             guestbook.map((entry) => (

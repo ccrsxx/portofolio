@@ -25,14 +25,14 @@ export default function About(): React.JSX.Element {
     <PageTransition>
       <main className='min-h-screen'>
         <header className='grid gap-2'>
-          <h1 className='text-xl font-bold md:text-3xl animate-enter-y'>
+          <h1 className='animate-enter-y text-xl font-bold md:text-3xl'>
             About
           </h1>
-          <h2 className='text-2xl font-bold md:text-4xl animate-enter-y animate-enter-delay-100'>
+          <h2 className='animate-enter-y animate-enter-delay-100 text-2xl font-bold md:text-4xl'>
             <Accent>Risal Amin</Accent>
           </h2>
         </header>
-        <section className='prose dark:prose-invert mt-4 animate-enter-y animate-enter-delay-200'>
+        <section className='prose dark:prose-invert animate-enter-y animate-enter-delay-200 mt-4'>
           <p>
             Hi, I&apos;m Risal. I started learning web development in November
             2021, after building my first web app with{' '}
@@ -63,12 +63,12 @@ export default function About(): React.JSX.Element {
           </p>
         </section>
         <section className='mt-12 grid gap-4'>
-          <h2 className='text-xl font-bold md:text-3xl animate-enter-y animate-enter-delay-300'>
+          <h2 className='animate-enter-y animate-enter-delay-300 text-xl font-bold md:text-3xl'>
             Favorite Tech Stack
           </h2>
           <ul
-            className='translate flex gap-4 [&>li:nth-child(-n+3)>div]:[position-area:top_span-right]
-                       animate-enter-y animate-enter-delay-400'
+            className='translate animate-enter-y animate-enter-delay-400 flex
+                       gap-4 [&>li:nth-child(-n+3)>div]:[position-area:top_span-right]'
           >
             {favoriteTechStack.map(({ tip, name, href, Icon }) => (
               <Tooltip

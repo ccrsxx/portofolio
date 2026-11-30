@@ -59,7 +59,7 @@ export function TagsFilter({
     <Combobox
       as='div'
       multiple
-      className='z-10 relative'
+      className='relative z-10'
       value={selectedTags}
       onChange={handleComboboxChange}
       onClose={handleComboboxClose}
@@ -74,7 +74,7 @@ export function TagsFilter({
             />
             {!!selectedTags.length && (
               <button
-                className='absolute right-8 text-muted hover:text-foreground smooth-tab'
+                className='text-muted hover:text-foreground smooth-tab absolute right-8'
                 onClick={handleClearSelection}
               >
                 <LuX className='text-lg' />
@@ -82,7 +82,7 @@ export function TagsFilter({
             )}
             <ComboboxButton
               as='button'
-              className='absolute right-2 text-muted hover:text-foreground smooth-tab'
+              className='text-muted hover:text-foreground smooth-tab absolute right-2'
             >
               <LuChevronsUpDown className='text-lg' />
             </ComboboxButton>
@@ -92,24 +92,24 @@ export function TagsFilter({
               <ComboboxOptions as={Fragment} static>
                 <motion.ul
                   className='main-border smooth-tab bg-background absolute left-0 mt-2 max-h-64
-                             w-full overflow-auto rounded-md shadow-lg p-1 text-sm'
+                             w-full overflow-auto rounded-md p-1 text-sm shadow-lg'
                   {...variants}
                 >
                   {filteredTags.length === 0 && query !== '' ? (
-                    <div className='relative cursor-default select-none px-4 py-2 text-muted'>
+                    <div className='text-muted relative cursor-default px-4 py-2 select-none'>
                       Nothing found.
                     </div>
                   ) : (
                     filteredTags.map(({ tag, count }) => (
                       <ComboboxOption
                         className='data-focus:bg-accent-main/10 data-selected:text-accent-main
-                                      rounded-md px-4 py-2 transition-colors flex items-center gap-2'
+                                      flex items-center gap-2 rounded-md px-4 py-2 transition-colors'
                         value={tag}
                         key={tag}
                       >
                         {({ selected }) => (
                           <>
-                            <span className='text-accent-main flex items-center size-5 shrink-0'>
+                            <span className='text-accent-main flex size-5 shrink-0 items-center'>
                               {selected && <LuCheck className='text-lg' />}
                             </span>
                             <div className='flex items-center gap-1'>
@@ -121,7 +121,7 @@ export function TagsFilter({
                               >
                                 {tag}
                               </span>
-                              <span className='text-xs text-muted shrink-0'>
+                              <span className='text-muted shrink-0 text-xs'>
                                 ({count})
                               </span>
                             </div>

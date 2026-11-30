@@ -24,8 +24,8 @@ export function SortListbox({
         <div className='ml-auto w-52'>
           <ListboxButton
             className={clsx(
-              'relative w-full py-2 pr-10 pl-3 text-left text-sm main-border smooth-tab',
-              open && 'shadow-md border-accent-main'
+              'main-border smooth-tab relative w-full py-2 pr-10 pl-3 text-left text-sm',
+              open && 'border-accent-main shadow-md'
             )}
           >
             <span className='flex items-center gap-2 truncate'>
@@ -49,13 +49,13 @@ export function SortListbox({
                 >
                   {sortOptions.map((sortOption) => (
                     <ListboxOption
-                      className='hover:bg-accent-main/10 data-focus:bg-accent-main/10 cursor-pointer py-2 px-4 transition-colors select-none flex gap-2'
+                      className='hover:bg-accent-main/10 data-focus:bg-accent-main/10 flex cursor-pointer gap-2 px-4 py-2 transition-colors select-none'
                       value={sortOption}
                       key={sortOption}
                     >
                       {({ selected }): React.JSX.Element => (
                         <>
-                          <span className='text-accent-main flex items-center size-5'>
+                          <span className='text-accent-main flex size-5 items-center'>
                             {selected && <LuCheck className='text-lg' />}
                           </span>
                           <span

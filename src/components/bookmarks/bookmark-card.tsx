@@ -32,7 +32,7 @@ export function BookmarkCard({
 
   return (
     <figure
-      className='w-full group break-inside-avoid relative overflow-hidden mb-4 
+      className='group relative mb-4 w-full break-inside-avoid overflow-hidden 
                  rounded-md shadow-sm hover:shadow-md'
     >
       <ImagePreview
@@ -43,7 +43,7 @@ export function BookmarkCard({
         tabIndex={-1}
         customLink={pixivUrl}
         wrapperClassName='w-full group-hover:brightness-75'
-        className='transition-transform hover:duration-500 group-hover:scale-110 object-cover w-full h-auto'
+        className='h-auto w-full object-cover transition-transform group-hover:scale-110 hover:duration-500'
       />
       <UnstyledLink
         href={pixivUrl}
@@ -58,29 +58,29 @@ export function BookmarkCard({
       {aiGenerated && (
         <ContentTag
           tag='p'
-          className='text-xs gradient-background text-white absolute top-4 left-4 group-hover:opacity-80 
-                     focus-visible:opacity-80 opacity-0 transition-opacity duration-300 pointer-events-none'
+          className='gradient-background pointer-events-none absolute top-4 left-4 text-xs text-white 
+                     opacity-0 transition-opacity duration-300 group-hover:opacity-80 focus-visible:opacity-80'
         >
           AI Generated
         </ContentTag>
       )}
       <figcaption
-        className='pointer-events-none absolute inset-0 grid bg-linear-to-t content-end
-                   from-background/80 via-background/20 to-transparent p-4 opacity-0 
+        className='from-background/80 via-background/20 pointer-events-none absolute inset-0 grid
+                   content-end bg-linear-to-t to-transparent p-4 opacity-0 
                    transition-opacity duration-300 group-hover:opacity-80'
       >
-        <p className='text-foreground text-lg font-bold line-clamp-1'>
+        <p className='text-foreground line-clamp-1 text-lg font-bold'>
           {title}
         </p>
         <p className='text-secondary text-sm'>
           by <cite className='font-medium not-italic'>{artistName}</cite>
         </p>
-        <p className='mt-1 text-secondary text-xs'>{formatDate(createdAt)}</p>
-        <ul className='mt-2 flex flex-wrap gap-2 items-center'>
+        <p className='text-secondary mt-1 text-xs'>{formatDate(createdAt)}</p>
+        <ul className='mt-2 flex flex-wrap items-center gap-2'>
           {displayTags.map((tag) => (
             <ContentTag
               tag='li'
-              className='text-xs line-clamp-1 opacity-80'
+              className='line-clamp-1 text-xs opacity-80'
               key={tag}
             >
               {isSelected(tag) ? <Accent>{tag}</Accent> : tag}

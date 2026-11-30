@@ -49,32 +49,32 @@ export default async function Home(): Promise<React.JSX.Element> {
       <main className='grid gap-20'>
         <header className='-mt-20 grid min-h-screen content-center'>
           <h1
-            className='mt-1 text-3xl font-bold transition-colors delay-100 md:text-5xl 2xl:text-6xl 
-                       animate-enter-y'
+            className='animate-enter-y mt-1 text-3xl font-bold transition-colors delay-100 md:text-5xl 
+                       2xl:text-6xl'
           >
             Hi, I&apos;m <Accent>Risal Amin</Accent>
           </h1>
           <p
-            className='mt-1 text-3xl font-bold transition-colors delay-200 md:text-5xl 2xl:text-6xl 
-                       animate-enter-y animate-enter-delay-100'
+            className='animate-enter-y animate-enter-delay-100 mt-1 text-3xl font-bold transition-colors delay-200 
+                       md:text-5xl 2xl:text-6xl'
           >
             Full Stack Developer
           </p>
           <p
-            className='text-primary mt-4 max-w-2xl leading-relaxed transition-colors delay-300 md:mt-6 
-                       md:text-lg 2xl:text-xl animate-enter-y animate-enter-delay-200'
+            className='text-primary animate-enter-y animate-enter-delay-200 mt-4 max-w-2xl leading-relaxed transition-colors 
+                       delay-300 md:mt-6 md:text-lg 2xl:text-xl'
           >
             A software engineer who loves building things with TypeScript,
             React, Node.js, and recently Go. Always exploring and learning new
             things.
           </p>
-          <div className='mt-6 animate-enter-y animate-enter-delay-300'>
+          <div className='animate-enter-y animate-enter-delay-300 mt-6'>
             <CurrentlyPlayingCard
               initialSpotifyData={null}
               initialNavidromeData={initialNavidromeData}
             />
           </div>
-          <nav className='mt-8 animate-enter-y animate-enter-delay-400'>
+          <nav className='animate-enter-y animate-enter-delay-400 mt-8'>
             <ul className='flex gap-4 text-sm md:text-base'>
               <li>
                 <UnstyledLink className='custom-button clickable' href='/blog'>
@@ -88,7 +88,7 @@ export default async function Home(): Promise<React.JSX.Element> {
               </li>
             </ul>
           </nav>
-          <nav className='mt-8 animate-enter-y animate-enter-delay-500'>
+          <nav className='animate-enter-y animate-enter-delay-500 mt-8'>
             <ul className='flex gap-4'>
               {socialLink.map(({ name, href, Icon }) => (
                 <li key={name}>

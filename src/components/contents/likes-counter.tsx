@@ -50,7 +50,7 @@ export function LikesCounter({
       )}
     >
       <button
-        className='clickable relative disabled:cursor-not-allowed border-0 shadow-none!'
+        className='clickable relative border-0 shadow-none! disabled:cursor-not-allowed'
         onClick={() => likeContent(slug)}
         disabled={isLikeButtonDisabled}
         aria-label={

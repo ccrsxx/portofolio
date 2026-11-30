@@ -1,11 +1,14 @@
 // @ts-check
 
-/** @satisfies {import('prettier').Config} */
+/** @typedef {import('prettier').Config & import('prettier-plugin-tailwindcss').PluginOptions} PrettierConfig */
+
+/** @satisfies {PrettierConfig} */
 const config = {
-  plugins: ['prettier-plugin-tailwindcss', 'prettier-plugin-organize-imports'],
+  plugins: ['prettier-plugin-organize-imports', 'prettier-plugin-tailwindcss'],
   singleQuote: true,
+  trailingComma: 'none',
   jsxSingleQuote: true,
-  trailingComma: 'none'
+  tailwindPreserveWhitespace: true
 };
 
 export default config;

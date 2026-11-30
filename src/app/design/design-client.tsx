@@ -11,7 +11,7 @@ export function DesignClient(): React.JSX.Element {
   return (
     <main className='grid min-h-screen content-start gap-6'>
       <header className='grid gap-2'>
-        <h1 className='text-5xl font-bold animate-enter-y'>
+        <h1 className='animate-enter-y text-5xl font-bold'>
           <Accent>Design</Accent>
         </h1>
         <p className='text-secondary animate-enter-y animate-enter-delay-100'>
@@ -19,15 +19,15 @@ export function DesignClient(): React.JSX.Element {
         </p>
       </header>
       <section
-        className='main-border rounded-md border-2 border-dashed p-4 
-                   animate-enter-y animate-enter-delay-100'
+        className='main-border animate-enter-y animate-enter-delay-100 rounded-md border-2 
+                   border-dashed p-4'
       >
         <div className='flex justify-between'>
           <h2 className='text-4xl font-bold capitalize'>{theme} Mode</h2>
           <ThemeSwitch />
         </div>
         <p className='text-secondary mt-2'>Font Family: Inter</p>
-        <ul className='mt-3 card-layout'>
+        <ul className='card-layout mt-3'>
           {colorPalette.map(({ title, className, darkColor, lightColor }) => {
             let parsedColor: string;
             if (!darkColor) parsedColor = lightColor;
@@ -39,7 +39,7 @@ export function DesignClient(): React.JSX.Element {
               <li className='flex items-center gap-2' key={title}>
                 <div
                   className={clsx(
-                    'main-border size-10 rounded-md shrink-0',
+                    'main-border size-10 shrink-0 rounded-md',
                     className
                   )}
                 />

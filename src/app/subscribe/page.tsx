@@ -15,7 +15,7 @@ export default function Subscribe(): React.JSX.Element {
     <PageTransition>
       <main className='grid min-h-screen content-start gap-6 py-12'>
         <header className='grid gap-2'>
-          <h1 className='text-3xl font-bold md:text-5xl animate-enter-y'>
+          <h1 className='animate-enter-y text-3xl font-bold md:text-5xl'>
             <Accent>Subscribe to risalamin.com</Accent>
           </h1>
           <p className='text-secondary animate-enter-y animate-enter-delay-100'>

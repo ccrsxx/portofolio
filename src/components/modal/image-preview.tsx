@@ -81,7 +81,7 @@ export function ImagePreview({
       </Modal>
       <button
         className={clsx(
-          'grid transition hover:brightness-75 smooth-tab',
+          'smooth-tab grid transition hover:brightness-75',
           wrapperClassName
         )}
         tabIndex={tabIndex}

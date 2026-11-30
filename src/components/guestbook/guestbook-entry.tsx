@@ -70,7 +70,7 @@ export function GuestbookEntry({
       </div>
       {isOwner && (
         <Button
-          className='main-border clickable absolute! top-2 right-2 rounded-md p-1.5 text-alert-error'
+          className='main-border clickable text-alert-error absolute! top-2 right-2 rounded-md p-1.5'
           loading={isLoading}
           disabled={isLoading}
           type='button'

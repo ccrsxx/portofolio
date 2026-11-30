@@ -117,7 +117,7 @@ export function BlogClient({ tags, blog }: BlogClientProps): React.JSX.Element {
           <SortListbox sortOrder={sortOrder} onSortOrderChange={setSortOrder} />
         </div>
       </section>
-      <ul className='mt-4 card-layout'>
+      <ul className='card-layout mt-4'>
         <AnimatePresence mode='popLayout'>
           {filteredPosts.length ? (
             <AnimatePresence>
@@ -134,7 +134,7 @@ export function BlogClient({ tags, blog }: BlogClientProps): React.JSX.Element {
             </AnimatePresence>
           ) : (
             <motion.li
-              className='text-center text-3xl font-bold col-span-full'
+              className='col-span-full text-center text-3xl font-bold'
               {...setTransition({ delayIn: 0.2 })}
               key='not-found'
             >

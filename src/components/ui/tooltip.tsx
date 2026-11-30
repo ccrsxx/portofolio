@@ -29,9 +29,9 @@ export function Tooltip<T extends ValidTag = typeof DEFAULT_TAG>({
       {children}
       <div
         className={clsx(
-          `[transition:visibility_0ms_ease_300ms,300ms_ease] [position-anchor:--tooltip] [position-area:top] [position-try-fallbacks:flip-block]
-           main-border bg-background invisible absolute z-20 rounded-md px-2 py-1 text-sm opacity-0 mb-2 translate-y-2 group-hover:translate-y-0
-           group-hover:visible group-hover:opacity-100 peer-focus-visible:translate-y-0 peer-focus-visible:visible peer-focus-visible:opacity-100`,
+          `main-border bg-background invisible absolute
+           z-20 mb-2 translate-y-2 rounded-md px-2 py-1 text-sm opacity-0 [position-anchor:--tooltip] [position-area:top] [position-try-fallbacks:flip-block] [transition:visibility_0ms_ease_300ms,300ms_ease] group-hover:visible
+           group-hover:translate-y-0 group-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:translate-y-0 peer-focus-visible:opacity-100`,
           tooltipClassName
         )}
       >

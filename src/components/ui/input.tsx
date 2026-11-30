@@ -90,7 +90,7 @@ export function Input({
           message={error?.message as string}
         />
       )}
-      {helperText && <p className='text-sm text-primary/70'>{helperText}</p>}
+      {helperText && <p className='text-primary/70 text-sm'>{helperText}</p>}
     </div>
   );
 }

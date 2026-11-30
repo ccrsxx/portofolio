@@ -14,7 +14,7 @@ export function BookmarkMeta({
   onRemoveTag
 }: BookmarkMetaProps): React.JSX.Element {
   return (
-    <div className='flex flex-col sm:flex-row justify-between gap-2 text-secondary text-sm font-medium'>
+    <div className='text-secondary flex flex-col justify-between gap-2 text-sm font-medium sm:flex-row'>
       <p className='shrink-0'>
         Showing <Accent>{total}</Accent> {total === 1 ? 'artwork' : 'artworks'}
       </p>
