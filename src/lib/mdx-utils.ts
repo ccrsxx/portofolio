@@ -16,6 +16,7 @@ export async function getContentReadTime(
 
   const fileContent = await readFile(contentPath, 'utf8');
 
+  // Filter out the frontmatter section from the content
   const body = fileContent.replace(
     /^\uFEFF?---[ \t]*\r?\n(?:[^\n]*\n)*?---[ \t]*(?:\r?\n|$)/,
     ''

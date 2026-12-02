@@ -10,7 +10,7 @@ type LazyImageProps = ImageProps & {
 };
 
 /**
- * Default base widht and height for images that don't have a specified width and height
+ * Default base width and height for images that don't have a specified width and height
  * 72 rem = 1152 px
  */
 export const DEFAULT_DIMENSION_SIZE = 1152;

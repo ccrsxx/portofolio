@@ -3,22 +3,22 @@ import { z } from 'zod';
 export const contentFrontmatterSchema = z.object({
   tags: z.array(z.string().trim().min(1)),
   title: z.string().trim().min(1),
-  description: z.string().trim().min(1),
-  publishedAt: z.iso.date(),
+  bannerAlt: z.string().optional(),
   bannerSrc: z
     .string()
     .regex(/^\/assets\/(?:[\w-]+\/)*[\w-][\w.-]*\.(?:avif|jpe?g|png|webp)$/i, {
       error: 'Expected an AVIF, JPEG, PNG, or WebP path starting with /assets/'
     }),
-  bannerAlt: z.string().optional(),
-  bannerLink: z.url().optional()
+  bannerLink: z.url().optional(),
+  publishedAt: z.iso.date(),
+  description: z.string().trim().min(1)
 });
 
 export const projectFrontmatterSchema = contentFrontmatterSchema.extend({
-  category: z.string().optional(),
-  github: z.url().optional(),
   link: z.url().optional(),
-  youtube: z.url().optional()
+  github: z.url().optional(),
+  youtube: z.url().optional(),
+  category: z.string().optional()
 });
 
 export type ContentFrontmatter = z.infer<typeof contentFrontmatterSchema>;
