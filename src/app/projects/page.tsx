@@ -4,6 +4,7 @@ import { Accent } from '@/components/ui/accent';
 import { getAllContents } from '@/lib/mdx';
 import { generatePageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Projects',
@@ -11,7 +12,7 @@ export const metadata: Metadata = generatePageMetadata({
   pathname: '/projects'
 });
 
-export default async function Projects(): Promise<React.JSX.Element> {
+export default async function Projects(): Promise<JSX.Element> {
   const projects = await getAllContents('projects');
 
   return (

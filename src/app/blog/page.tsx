@@ -7,6 +7,7 @@ import {
 import { getContentTags as getBlogTags } from '@/lib/helper';
 import { generatePageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 import { BlogClient } from './blog-client';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -18,7 +19,7 @@ export const metadata: Metadata = generatePageMetadata({
 
 export const revalidate = 60;
 
-export default async function Blog(): Promise<React.JSX.Element> {
+export default async function Blog(): Promise<JSX.Element> {
   let blog: BlogWithViews[] = [];
   let tags: string[] = [];
 

@@ -6,7 +6,7 @@ import {
 } from '@headlessui/react';
 import { clsx } from 'clsx';
 import { AnimatePresence, motion, type MotionProps } from 'motion/react';
-import { Fragment, type Dispatch, type SetStateAction } from 'react';
+import { Fragment, type Dispatch, type JSX, type SetStateAction } from 'react';
 import { LuArrowUpDown, LuCalendar, LuCheck, LuEye } from 'react-icons/lu';
 
 type SortListboxProps = {
@@ -17,10 +17,10 @@ type SortListboxProps = {
 export function SortListbox({
   sortOrder,
   onSortOrderChange
-}: SortListboxProps): React.JSX.Element {
+}: SortListboxProps): JSX.Element {
   return (
     <Listbox value={sortOrder} onChange={onSortOrderChange}>
-      {({ open }): React.JSX.Element => (
+      {({ open }): JSX.Element => (
         <div className='ml-auto w-52'>
           <ListboxButton
             className={clsx(
@@ -53,7 +53,7 @@ export function SortListbox({
                       value={sortOption}
                       key={sortOption}
                     >
-                      {({ selected }): React.JSX.Element => (
+                      {({ selected }): JSX.Element => (
                         <>
                           <span className='text-accent-main flex size-5 items-center'>
                             {selected && <LuCheck className='text-lg' />}

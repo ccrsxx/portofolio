@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { Loading } from './loading';
 
 type ButtonProps = ComponentProps<'button'> & {
@@ -12,7 +12,7 @@ export function Button({
   disabled,
   children,
   ...rest
-}: ButtonProps): React.JSX.Element {
+}: ButtonProps): JSX.Element {
   // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
   const isDisabled = loading || disabled;
 

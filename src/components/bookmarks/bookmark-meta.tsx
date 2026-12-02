@@ -1,5 +1,6 @@
 import { Accent } from '@/components/ui/accent';
 import { AnimatePresence, motion, type MotionProps } from 'motion/react';
+import type { JSX } from 'react';
 import { LuX } from 'react-icons/lu';
 
 type BookmarkMetaProps = {
@@ -12,7 +13,7 @@ export function BookmarkMeta({
   total,
   selectedTags,
   onRemoveTag
-}: BookmarkMetaProps): React.JSX.Element {
+}: BookmarkMetaProps): JSX.Element {
   return (
     <div className='text-secondary flex flex-col justify-between gap-2 text-sm font-medium sm:flex-row'>
       <p className='shrink-0'>

@@ -6,6 +6,7 @@ import { getContentsDataByType, getContentsStatistics } from '@/lib/api';
 import { generatePageMetadata } from '@/lib/metadata';
 import type { ContentColumn, ContentStatistics } from '@/lib/types/statistics';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Statistics',
@@ -15,7 +16,7 @@ export const metadata: Metadata = generatePageMetadata({
 
 export const revalidate = 60;
 
-export default async function Statistics(): Promise<React.JSX.Element> {
+export default async function Statistics(): Promise<JSX.Element> {
   let blogData: ContentColumn[] = [];
   let projectsData: ContentColumn[] = [];
   let blogStatistics: ContentStatistics = {

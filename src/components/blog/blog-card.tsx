@@ -5,6 +5,7 @@ import type { BlogWithViews } from '@/lib/api';
 import { formatDate } from '@/lib/format';
 import type { Blog } from '@/lib/types/contents';
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { ContentTag } from '../ui/content-tag';
 import { BlogStats } from './blog-stats';
 
@@ -25,7 +26,7 @@ export function BlogCard({
   views: _views,
   bannerLink: _bannerLink,
   isTagSelected
-}: BlogCardProps): React.JSX.Element {
+}: BlogCardProps): JSX.Element {
   bannerAlt ??= title;
 
   return (

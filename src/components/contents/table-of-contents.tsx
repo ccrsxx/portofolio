@@ -1,11 +1,9 @@
 import { useActiveHeading } from '@/lib/hooks/use-active-heading';
 import { useHeadingData } from '@/lib/hooks/use-heading-data';
 import { clsx } from 'clsx';
-import type { PropsWithChildren } from 'react';
+import type { JSX, PropsWithChildren } from 'react';
 
-export function TableOfContents({
-  children
-}: PropsWithChildren): React.JSX.Element {
+export function TableOfContents({ children }: PropsWithChildren): JSX.Element {
   const headingData = useHeadingData();
   const activeHeadingId = useActiveHeading();
 

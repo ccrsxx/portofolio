@@ -15,10 +15,11 @@ import { formatDate } from '@/lib/format';
 import { convertContentTypeToPathContentType } from '@/lib/helper';
 import type { ContentSlugProps } from '@/lib/mdx';
 import type { Blog, Content, Project } from '@/lib/types/contents';
+import type { JSX, ReactNode } from 'react';
 import { LuHistory } from 'react-icons/lu';
 
 type ContentLayoutProps = {
-  children: React.ReactNode;
+  children: ReactNode;
   contentSlugProps: ContentSlugProps;
   meta: Pick<
     Content,
@@ -37,7 +38,7 @@ export function ContentLayout({
   meta,
   children,
   contentSlugProps
-}: ContentLayoutProps): React.JSX.Element {
+}: ContentLayoutProps): JSX.Element {
   const { title, bannerSrc, bannerAlt, bannerLink, publishedAt } = meta;
 
   const { type, slug, readTime, lastUpdatedAt, suggestedContents } =

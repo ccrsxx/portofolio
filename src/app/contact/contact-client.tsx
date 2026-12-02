@@ -9,7 +9,7 @@ import { fetcher } from '@/lib/fetcher';
 import type { CloudflareTurnstileStatus } from '@/lib/types/cloudflare';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
-import { useRef, useState } from 'react';
+import { useRef, useState, type JSX } from 'react';
 import { useForm } from 'react-hook-form';
 import z from 'zod';
 
@@ -29,7 +29,7 @@ type FeedbackState = {
   message: string;
 };
 
-export default function ContactClient(): React.JSX.Element {
+export default function ContactClient(): JSX.Element {
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({
     type: null,

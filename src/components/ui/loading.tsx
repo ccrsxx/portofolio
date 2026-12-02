@@ -1,4 +1,5 @@
 import { clsx } from 'clsx';
+import type { JSX } from 'react';
 import { LuLoader } from 'react-icons/lu';
 
 type LoadingProps = {
@@ -9,7 +10,7 @@ type LoadingProps = {
 export function Loading({
   className = 'p-4',
   iconClassName = 'size-7'
-}: LoadingProps): React.JSX.Element {
+}: LoadingProps): JSX.Element {
   return (
     <span className={clsx('flex justify-center', className)}>
       <LuLoader

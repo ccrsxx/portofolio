@@ -8,7 +8,13 @@ import {
 } from '@headlessui/react';
 import { clsx } from 'clsx';
 import { AnimatePresence, motion, type MotionProps } from 'motion/react';
-import { Fragment, useState } from 'react';
+import {
+  Fragment,
+  useState,
+  type ChangeEvent,
+  type JSX,
+  type MouseEvent
+} from 'react';
 import { LuCheck, LuChevronsUpDown, LuX } from 'react-icons/lu';
 
 type TagsFilterProps = {
@@ -21,7 +27,7 @@ export function TagsFilter({
   tags,
   selectedTags,
   onSelectTags
-}: TagsFilterProps): React.JSX.Element {
+}: TagsFilterProps): JSX.Element {
   const [query, setQuery] = useState('');
 
   const filteredTags =
@@ -31,11 +37,11 @@ export function TagsFilter({
           tag.toLowerCase().includes(query.toLowerCase())
         );
 
-  const handleQueryChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const handleQueryChange = (e: ChangeEvent<HTMLInputElement>): void => {
     setQuery(e.target.value);
   };
 
-  const handleClearSelection = (e: React.MouseEvent): void => {
+  const handleClearSelection = (e: MouseEvent): void => {
     e.stopPropagation();
     onSelectTags([]);
     setQuery('');

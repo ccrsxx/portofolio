@@ -3,6 +3,7 @@ import { MorphTransition } from '@/components/transitions/morph-transition';
 import { LazyImage } from '@/components/ui/lazy-image';
 import type { Project } from '@/lib/types/contents';
 import Link from 'next/link';
+import type { JSX } from 'react';
 
 export function ProjectCard({
   slug,
@@ -11,7 +12,7 @@ export function ProjectCard({
   bannerSrc,
   bannerAlt,
   description
-}: Omit<Project, 'readTime' | 'publishedAt'>): React.JSX.Element {
+}: Omit<Project, 'readTime' | 'publishedAt'>): JSX.Element {
   return (
     <article className='grid' key={title}>
       <Link className='project-card clickable p-4' href={`/projects/${slug}`}>

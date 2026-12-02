@@ -10,6 +10,7 @@ import { setTransition } from '@/lib/transition';
 import type { AuthUser } from '@/lib/types/auth';
 import type { Guestbook } from '@/lib/types/guestbook';
 import { AnimatePresence, motion, type MotionProps } from 'motion/react';
+import type { JSX } from 'react';
 
 type GuestbookClientProps = {
   session: AuthUser | null;
@@ -19,7 +20,7 @@ type GuestbookClientProps = {
 export function GuestbookClient({
   session: fallbackSession,
   guestbook: fallbackGuestbook
-}: GuestbookClientProps): React.JSX.Element {
+}: GuestbookClientProps): JSX.Element {
   const { data: session } = useSession(fallbackSession);
   const { data: guestbook } = useGuestbook(fallbackGuestbook);
 

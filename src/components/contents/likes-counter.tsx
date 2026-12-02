@@ -2,13 +2,12 @@ import { useContentLikes, useLikeContent } from '@/lib/hooks/use-content-likes';
 import type { Content } from '@/lib/types/contents';
 import { clsx } from 'clsx';
 import { motion, type MotionProps } from 'motion/react';
+import type { JSX } from 'react';
 
 const MAX_USER_LIKES = 5;
 const HEART_HEIGHT_PX = 20;
 
-export function LikesCounter({
-  slug
-}: Pick<Content, 'slug'>): React.JSX.Element {
+export function LikesCounter({ slug }: Pick<Content, 'slug'>): JSX.Element {
   const {
     data: likeStatus,
     error: likesError,
@@ -73,11 +72,7 @@ export function LikesCounter({
   );
 }
 
-function GradientHeart({
-  userLikes
-}: {
-  userLikes: number;
-}): React.JSX.Element {
+function GradientHeart({ userLikes }: { userLikes: number }): JSX.Element {
   const hasMaxLikes = userLikes === MAX_USER_LIKES;
 
   // How far (in px) to push the gradient rect down — 0 when full, HEART_HEIGHT_PX when empty

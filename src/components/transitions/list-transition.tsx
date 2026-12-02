@@ -1,14 +1,14 @@
-import { ViewTransition } from 'react';
+import { ViewTransition, type JSX, type ReactNode } from 'react';
 
 type ListTransitionProps = {
   name: string;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 export function ListTransition({
   name,
   children
-}: ListTransitionProps): React.JSX.Element {
+}: ListTransitionProps): JSX.Element {
   return (
     <ViewTransition
       name={name}

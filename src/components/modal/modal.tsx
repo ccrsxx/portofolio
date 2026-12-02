@@ -1,7 +1,7 @@
 import { Dialog, DialogPanel } from '@headlessui/react';
 import { clsx } from 'clsx';
 import { AnimatePresence, motion, type MotionProps } from 'motion/react';
-import { Fragment, type PropsWithChildren } from 'react';
+import { Fragment, type JSX, type PropsWithChildren } from 'react';
 
 type ModalProps = PropsWithChildren<{
   open: boolean;
@@ -18,7 +18,7 @@ export function Modal({
   modalClassName,
   closePanelOnClick,
   closeModal
-}: ModalProps): React.JSX.Element {
+}: ModalProps): JSX.Element {
   return (
     <AnimatePresence>
       {open && (

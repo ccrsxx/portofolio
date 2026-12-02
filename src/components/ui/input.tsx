@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import type { PropsWithChildren, ReactNode } from 'react';
+import type { JSX, PropsWithChildren, ReactNode } from 'react';
 import type { FieldError, UseFormRegisterReturn } from 'react-hook-form';
 import { Alert } from './alert';
 
@@ -38,7 +38,7 @@ export function Input({
   inputClassName,
   additionalLabel,
   containerClassName
-}: InputProps): React.JSX.Element {
+}: InputProps): JSX.Element {
   const inputErrorStyle =
     // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
     (overrideError || error) && 'border-alert-error focus:border-alert-error';

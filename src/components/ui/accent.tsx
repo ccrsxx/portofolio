@@ -1,5 +1,5 @@
-import type { PropsWithChildren } from 'react';
+import type { JSX, PropsWithChildren } from 'react';
 
-export function Accent({ children }: PropsWithChildren): React.JSX.Element {
+export function Accent({ children }: PropsWithChildren): JSX.Element {
   return <span className='gradient-title'>{children}</span>;
 }

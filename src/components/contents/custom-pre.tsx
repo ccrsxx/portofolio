@@ -7,6 +7,7 @@ import {
   useState,
   type CSSProperties,
   type ComponentPropsWithoutRef,
+  type JSX,
   type PropsWithChildren
 } from 'react';
 import { LuClipboard, LuClipboardCheck } from 'react-icons/lu';
@@ -20,10 +21,7 @@ type PrettyCodeProps = PropsWithChildren<{
 type CustomPreProps = ComponentPropsWithoutRef<'pre'> &
   Partial<PrettyCodeProps>;
 
-export function CustomPre({
-  children,
-  ...rest
-}: CustomPreProps): React.JSX.Element {
+export function CustomPre({ children, ...rest }: CustomPreProps): JSX.Element {
   const mounted = useMounted();
 
   const [copied, setCopied] = useState(false);

@@ -13,14 +13,14 @@ import { getContentTags as getBlogTags, textIncludes } from '@/lib/helper';
 import { useSessionStorage } from '@/lib/hooks/use-session-storage';
 import { setTransition } from '@/lib/transition';
 import { AnimatePresence, motion, type MotionProps } from 'motion/react';
-import { useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent, type JSX } from 'react';
 
 type BlogClientProps = {
   tags: string[];
   blog: BlogWithViews[];
 };
 
-export function BlogClient({ tags, blog }: BlogClientProps): React.JSX.Element {
+export function BlogClient({ tags, blog }: BlogClientProps): JSX.Element {
   const [sortOrder, setSortOrder] = useSessionStorage<SortOption>(
     'sortOrder',
     sortOptions[0]

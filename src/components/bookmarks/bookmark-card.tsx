@@ -5,6 +5,7 @@ import { ContentTag } from '@/components/ui/content-tag';
 import { formatDate } from '@/lib/format';
 import { preventBubbling } from '@/lib/helper';
 import type { Bookmark } from '@/lib/types/bookmarks';
+import type { JSX } from 'react';
 import { LuExternalLink } from 'react-icons/lu';
 
 type BookmarkCardProps = Bookmark & {
@@ -22,7 +23,7 @@ export function BookmarkCard({
   artistName,
   aiGenerated,
   selectedTags
-}: BookmarkCardProps): React.JSX.Element {
+}: BookmarkCardProps): JSX.Element {
   const isSelected = (tag: string): boolean => selectedTags.includes(tag);
 
   const displayTags = [

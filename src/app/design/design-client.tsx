@@ -4,8 +4,9 @@ import { Accent } from '@/components/ui/accent';
 import { ThemeSwitch } from '@/components/ui/theme-switch';
 import { useTheme } from '@wrksz/themes/client';
 import { clsx } from 'clsx';
+import type { JSX } from 'react';
 
-export function DesignClient(): React.JSX.Element {
+export function DesignClient(): JSX.Element {
   const { theme } = useTheme();
 
   return (

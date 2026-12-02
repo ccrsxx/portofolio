@@ -1,4 +1,5 @@
 import '@/styles/globals.css';
+import type { JSX, ReactNode } from 'react';
 
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
@@ -28,8 +29,8 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children
 }: {
-  children: React.ReactNode;
-}): React.JSX.Element {
+  children: ReactNode;
+}): JSX.Element {
   return (
     <html lang='en' suppressHydrationWarning>
       <body className={inter.variable}>

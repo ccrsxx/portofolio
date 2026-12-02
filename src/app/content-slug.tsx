@@ -6,6 +6,7 @@ import { getContentSlugProps, getSlugContent } from '@/lib/mdx';
 import { generatePageMetadata, type ArticleMeta } from '@/lib/metadata';
 import type { PathContentType } from '@/lib/types/contents';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 
 export async function generateSlugStaticParams(
   type: PathContentType
@@ -46,7 +47,7 @@ export async function SlugPage({
 }: {
   type: PathContentType;
   params: Promise<{ slug: string }>;
-}): Promise<React.JSX.Element> {
+}): Promise<JSX.Element> {
   const { slug } = await params;
 
   const { meta, Markdown } = await getSlugContent(type, slug);

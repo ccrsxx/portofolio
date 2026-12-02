@@ -1,9 +1,10 @@
 import { useMounted } from '@/lib/hooks/use-mounted';
 import { useTheme } from '@wrksz/themes/client';
 import { AnimatePresence, motion, type MotionProps } from 'motion/react';
+import type { JSX } from 'react';
 import { LuMoon, LuSun } from 'react-icons/lu';
 
-export function ThemeSwitch(): React.JSX.Element {
+export function ThemeSwitch(): JSX.Element {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
 

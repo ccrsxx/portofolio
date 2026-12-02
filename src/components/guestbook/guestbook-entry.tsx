@@ -6,6 +6,7 @@ import { formatFullTimeStamp, formatTimestamp } from '@/lib/format';
 import { useDeleteGuestbookEntry } from '@/lib/hooks/use-guestbook';
 import type { AuthUser } from '@/lib/types/auth';
 import type { Guestbook } from '@/lib/types/guestbook';
+import type { JSX } from 'react';
 import { LuTrash2 } from 'react-icons/lu';
 
 type GuestbookEntryProps = Guestbook & {
@@ -20,7 +21,7 @@ export function GuestbookEntry({
   session,
   username,
   createdAt
-}: GuestbookEntryProps): React.JSX.Element {
+}: GuestbookEntryProps): JSX.Element {
   const { isPending, isSuccess, mutate } = useDeleteGuestbookEntry();
 
   const isLoading = isPending || isSuccess;

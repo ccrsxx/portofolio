@@ -5,9 +5,9 @@ import { clsx } from 'clsx';
 import { useInView } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useRef } from 'react';
+import { useRef, type JSX } from 'react';
 
-export function Header(): React.JSX.Element {
+export function Header(): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: '40px 0px 0px', amount: 'all' });
 

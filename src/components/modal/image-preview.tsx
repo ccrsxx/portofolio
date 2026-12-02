@@ -4,7 +4,7 @@ import { preventBubbling } from '@/lib/helper';
 import { useModal } from '@/lib/hooks/use-modal';
 import { clsx } from 'clsx';
 import Image from 'next/image';
-import { useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent, type JSX } from 'react';
 import { Modal } from './modal';
 
 type ImagePreviewProps = {
@@ -34,7 +34,7 @@ export function ImagePreview({
   customLink,
   wrapperClassName,
   disableAnimation
-}: ImagePreviewProps): React.JSX.Element {
+}: ImagePreviewProps): JSX.Element {
   const [naturalDimension, setNaturalDimension] =
     useState<NaturalDimension | null>(null);
 

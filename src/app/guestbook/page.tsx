@@ -5,6 +5,7 @@ import type { AuthUser } from '@/lib/types/auth';
 import type { Guestbook } from '@/lib/types/guestbook';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
+import type { JSX } from 'react';
 import { GuestbookClient } from './guestbook-client';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -15,7 +16,7 @@ export const metadata: Metadata = generatePageMetadata({
 
 export const dynamic = 'force-dynamic';
 
-export default async function Guestbook(): Promise<React.JSX.Element> {
+export default async function Guestbook(): Promise<JSX.Element> {
   const cookieStore = await cookies();
   const token = cookieStore.get('oauth-token')?.value;
 

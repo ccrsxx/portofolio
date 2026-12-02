@@ -1,10 +1,11 @@
 import { UnstyledLink } from '@/components/link/unstyled-link';
 import { Tooltip } from '@/components/ui/tooltip';
+import type { JSX } from 'react';
 import type { IconType } from 'react-icons';
 import { FaLinkedin } from 'react-icons/fa6';
 import { SiDiscord, SiGithub, SiGmail, SiX } from 'react-icons/si';
 
-export function Footer(): React.JSX.Element {
+export function Footer(): JSX.Element {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -65,7 +66,7 @@ export function Footer(): React.JSX.Element {
 type FooterLink = {
   name: string;
   href: string;
-  tip: string | React.JSX.Element;
+  tip: string | JSX.Element;
 };
 
 const footerLinks: FooterLink[] = [

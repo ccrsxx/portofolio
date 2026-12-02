@@ -2,6 +2,7 @@ import { ViewsCounter } from '@/components/contents/views-counter';
 import { CustomLink } from '@/components/link/custom-link';
 import type { Project } from '@/lib/types/contents';
 import type { PropsForViews } from '@/lib/types/helper';
+import type { JSX } from 'react';
 import type { IconType } from 'react-icons';
 import { LuClock, LuEye, LuLink, LuUser } from 'react-icons/lu';
 import { SiGithub, SiYoutube } from 'react-icons/si';
@@ -24,7 +25,7 @@ export function ProjectStats({
   readTime,
   category,
   increment
-}: ProjectStatsProps): React.JSX.Element {
+}: ProjectStatsProps): JSX.Element {
   const projectLinks: ProjectLinks[] = [
     {
       name: 'Repository',

@@ -1,7 +1,8 @@
 import { Accent } from '@/components/ui/accent';
 import { Button } from '@/components/ui/button';
+import type { JSX } from 'react';
 
-export function SubscribeCard(): React.JSX.Element {
+export function SubscribeCard(): JSX.Element {
   return (
     <div className='main-border rounded-md p-4'>
       <h2 className='text-2xl font-bold md:text-4xl'>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 import {
   generateSlugMetadata,
   generateSlugStaticParams,
@@ -23,6 +24,6 @@ export default function ProjectPost({
   params
 }: {
   params: Promise<{ slug: string }>;
-}): React.JSX.Element {
+}): JSX.Element {
   return <SlugPage type='projects' params={params} />;
 }

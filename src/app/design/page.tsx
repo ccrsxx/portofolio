@@ -1,6 +1,7 @@
 import { PageTransition } from '@/components/transitions/page-transition';
 import { generatePageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 import { DesignClient } from './design-client';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -9,7 +10,7 @@ export const metadata: Metadata = generatePageMetadata({
   pathname: '/design'
 });
 
-export default function Design(): React.JSX.Element {
+export default function Design(): JSX.Element {
   return (
     <PageTransition>
       <DesignClient />

@@ -1,5 +1,6 @@
 import type { SortDirection } from '@tanstack/react-table';
 import { clsx } from 'clsx';
+import type { JSX } from 'react';
 import type { IconType } from 'react-icons';
 import { LuChevronDown, LuChevronUp } from 'react-icons/lu';
 
@@ -11,7 +12,7 @@ type SortIconProps = {
 export function SortIcon({
   isSorted,
   sortDirection
-}: SortIconProps): React.JSX.Element {
+}: SortIconProps): JSX.Element {
   const Icon = Icons[sortDirection];
 
   return (

@@ -1,5 +1,5 @@
 import Link, { type LinkProps } from 'next/link';
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, JSX } from 'react';
 
 export type UnstyledLinkProps = ComponentPropsWithoutRef<'a'> &
   Partial<LinkProps> & {
@@ -11,7 +11,7 @@ export function UnstyledLink({
   children,
   openInCurrentWindow,
   ...rest
-}: UnstyledLinkProps): React.JSX.Element {
+}: UnstyledLinkProps): JSX.Element {
   const openInNewTab = !href.startsWith('/');
 
   if (!openInNewTab)

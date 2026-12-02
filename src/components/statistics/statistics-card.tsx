@@ -1,13 +1,14 @@
 import { formatNumber } from '@/lib/format';
 import { convertContentTypeToPathContentType } from '@/lib/helper';
 import type { ContentStatistics } from '@/lib/types/statistics';
+import type { JSX } from 'react';
 
 export function StatisticsCard({
   type,
   totalPosts,
   totalViews,
   totalLikes
-}: ContentStatistics): React.JSX.Element {
+}: ContentStatistics): JSX.Element {
   const parsedType = convertContentTypeToPathContentType(type);
 
   return (

@@ -9,7 +9,7 @@ import { setTransition } from '@/lib/transition';
 import type { Bookmark } from '@/lib/types/bookmarks';
 import clsx from 'clsx';
 import { AnimatePresence, motion, type MotionProps } from 'motion/react';
-import { useState } from 'react';
+import { useState, type JSX } from 'react';
 
 type BookmarksClientProps = {
   bookmarks: Bookmark[];
@@ -17,7 +17,7 @@ type BookmarksClientProps = {
 
 export function BookmarksClient({
   bookmarks
-}: BookmarksClientProps): React.JSX.Element {
+}: BookmarksClientProps): JSX.Element {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
   const bookmarksTags = getBookmarksTagsWithCount(bookmarks);

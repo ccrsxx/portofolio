@@ -10,6 +10,7 @@ import { generatePageMetadata } from '@/lib/metadata';
 import type { Blog, Project } from '@/lib/types/contents';
 import type { CurrentlyPlaying } from '@/lib/types/currently-playing';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 import type { IconType } from 'react-icons';
 import { FaFileLines, FaLinkedin } from 'react-icons/fa6';
 import { SiGithub } from 'react-icons/si';
@@ -25,7 +26,7 @@ export const metadata: Metadata = homeMetadata;
 
 export const dynamic = 'force-dynamic';
 
-export default async function Home(): Promise<React.JSX.Element> {
+export default async function Home(): Promise<JSX.Element> {
   let featuredBlog: Blog[] = [];
   let featuredProjects: Project[] = [];
 

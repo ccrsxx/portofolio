@@ -9,6 +9,7 @@ import {
   type Project,
   type ProjectFrontmatter
 } from '@/lib/types/contents';
+import type { JSX } from 'react';
 import { z } from 'zod';
 import { getContentFiles } from './contents';
 import {
@@ -61,7 +62,7 @@ export async function getAllContents<T extends PathContentType>(
   return contents;
 }
 
-export type SlugContentMarkdown = () => React.JSX.Element;
+export type SlugContentMarkdown = () => JSX.Element;
 
 export type SlugContent = {
   meta: ContentFrontmatter | ProjectFrontmatter;

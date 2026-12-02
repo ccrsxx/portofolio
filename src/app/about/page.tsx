@@ -4,6 +4,7 @@ import { Accent } from '@/components/ui/accent';
 import { Tooltip } from '@/components/ui/tooltip';
 import { generatePageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 import type { IconType } from 'react-icons';
 import {
   SiGo,
@@ -20,7 +21,7 @@ export const metadata: Metadata = generatePageMetadata({
   pathname: '/about'
 });
 
-export default function About(): React.JSX.Element {
+export default function About(): JSX.Element {
   return (
     <PageTransition>
       <main className='min-h-screen'>

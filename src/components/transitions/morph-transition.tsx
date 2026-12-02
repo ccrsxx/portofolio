@@ -1,14 +1,14 @@
-import { ViewTransition } from 'react';
+import { ViewTransition, type JSX, type ReactNode } from 'react';
 
 type MorphTransitionProps = {
   name: string;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 export function MorphTransition({
   name,
   children
-}: MorphTransitionProps): React.JSX.Element {
+}: MorphTransitionProps): JSX.Element {
   return (
     <ViewTransition name={name} share='morph' default='none'>
       {children}

@@ -3,6 +3,7 @@ import { PageTransition } from '@/components/transitions/page-transition';
 import { Accent } from '@/components/ui/accent';
 import { generatePageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Subscribe',
@@ -10,7 +11,7 @@ export const metadata: Metadata = generatePageMetadata({
   pathname: '/subscribe'
 });
 
-export default function Subscribe(): React.JSX.Element {
+export default function Subscribe(): JSX.Element {
   return (
     <PageTransition>
       <main className='grid min-h-screen content-start gap-6 py-12'>

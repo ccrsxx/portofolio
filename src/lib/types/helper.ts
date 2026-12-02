@@ -1,11 +1,12 @@
 import type {
   ComponentPropsWithoutRef,
   HTMLAttributes,
+  JSX,
   PropsWithChildren
 } from 'react';
 import type { Content } from './contents';
 
-export type ValidTag = keyof React.JSX.IntrinsicElements;
+export type ValidTag = keyof JSX.IntrinsicElements;
 
 export type CustomTag<T extends ValidTag> = PropsWithChildren<
   {

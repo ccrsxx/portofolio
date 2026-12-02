@@ -2,9 +2,9 @@
 
 import { CustomLink } from '@/components/link/custom-link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type JSX } from 'react';
 
-export function NotFoundClient(): React.JSX.Element {
+export function NotFoundClient(): JSX.Element {
   const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
   const pathname = usePathname();

@@ -8,13 +8,13 @@ import {
   type CurrentlyPlayingSSEOptions
 } from '@/lib/hooks/use-currently-playing-sse';
 import clsx from 'clsx';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { FaCompactDisc, FaMusic, FaSpotify } from 'react-icons/fa6';
 import { LuPause, LuPlay } from 'react-icons/lu';
 
 export function CurrentlyPlayingCard(
   options: CurrentlyPlayingSSEOptions
-): React.ReactNode {
+): ReactNode {
   const { currentlyPlaying } = useCurrentlyPlayingSSE(options);
 
   const { platform, isPlaying, item } = currentlyPlaying ?? {};

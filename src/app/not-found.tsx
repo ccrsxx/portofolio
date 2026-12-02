@@ -1,5 +1,6 @@
 import { generatePageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 import { NotFoundClient } from './not-found-client';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -8,6 +9,6 @@ export const metadata: Metadata = generatePageMetadata({
   pathname: '/404'
 });
 
-export default function NotFound(): React.JSX.Element {
+export default function NotFound(): JSX.Element {
   return <NotFoundClient />;
 }

@@ -3,6 +3,7 @@ import { getAllBookmarks } from '@/lib/api';
 import { generatePageMetadata } from '@/lib/metadata';
 import type { Bookmark } from '@/lib/types/bookmarks';
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 import { BookmarksClient } from './bookmarks-client';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -13,7 +14,7 @@ export const metadata: Metadata = generatePageMetadata({
 
 export const revalidate = 60;
 
-export default async function Bookmarks(): Promise<React.JSX.Element> {
+export default async function Bookmarks(): Promise<JSX.Element> {
   let bookmarks: Bookmark[] = [];
 
   try {

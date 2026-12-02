@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import type { IconType } from 'react-icons';
 import { IoLogoVercel } from 'react-icons/io5';
 import { LuGitBranch } from 'react-icons/lu';
@@ -18,7 +19,7 @@ import {
 } from 'react-icons/si';
 import { Tooltip } from '../ui/tooltip';
 
-export function TechIcons({ tags }: { tags: string[] }): React.JSX.Element {
+export function TechIcons({ tags }: { tags: string[] }): JSX.Element {
   return (
     <ul className='mt-2 flex gap-2 [&>li:first-child>div]:[position-area:top_span-right]'>
       {tags.map((tech) => {

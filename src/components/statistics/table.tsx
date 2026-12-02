@@ -19,14 +19,14 @@ import {
   type SortingState
 } from '@tanstack/react-table';
 import { clsx } from 'clsx';
-import { useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent, type JSX } from 'react';
 import { SortIcon } from './sort-icon';
 
 type TableProps = {
   data: ContentColumn[];
 };
 
-export function Table({ data }: TableProps): React.JSX.Element {
+export function Table({ data }: TableProps): JSX.Element {
   const [globalFilter, setGlobalFilter] = useState('');
   const [sorting, setSorting] = useState<SortingState>([]);
 

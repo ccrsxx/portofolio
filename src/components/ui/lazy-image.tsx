@@ -2,7 +2,7 @@
 
 import { clsx } from 'clsx';
 import Image, { type ImageProps } from 'next/image';
-import { type SyntheticEvent, useState } from 'react';
+import { useState, type JSX, type SyntheticEvent } from 'react';
 
 type LazyImageProps = ImageProps & {
   wrapperClassName?: string;
@@ -25,7 +25,7 @@ export function LazyImage({
   disableAnimation,
   onLoad,
   ...rest
-}: LazyImageProps): React.JSX.Element {
+}: LazyImageProps): JSX.Element {
   const [loading, setLoading] = useState(true);
 
   const handleLoadingComplete = (e: SyntheticEvent<HTMLImageElement>): void => {

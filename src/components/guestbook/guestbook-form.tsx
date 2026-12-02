@@ -7,14 +7,12 @@ import type { AuthUser } from '@/lib/types/auth';
 import { useQueryClient } from '@tanstack/react-query';
 import { clsx } from 'clsx';
 import { useRouter } from 'next/navigation';
-import type { SubmitEvent } from 'react';
+import type { JSX, SubmitEvent } from 'react';
 import { SiGithub } from 'react-icons/si';
 
 type GuestbookCardProps = { session: AuthUser | undefined };
 
-export function GuestbookForm({
-  session
-}: GuestbookCardProps): React.JSX.Element {
+export function GuestbookForm({ session }: GuestbookCardProps): JSX.Element {
   const router = useRouter();
 
   const queryClient = useQueryClient();

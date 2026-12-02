@@ -1,5 +1,6 @@
 import type { CustomTag, ValidTag } from '@/lib/types/helper';
 import { clsx } from 'clsx';
+import type { JSX } from 'react';
 
 const DEFAULT_TAG = 'button' as const;
 
@@ -8,7 +9,7 @@ export function ContentTag<T extends ValidTag = typeof DEFAULT_TAG>({
   children,
   className,
   ...rest
-}: CustomTag<T>): React.JSX.Element {
+}: CustomTag<T>): JSX.Element {
   const CustomTag: ValidTag = tag;
 
   return (

@@ -1,8 +1,9 @@
 import type { CustomTag, ValidTag } from '@/lib/types/helper';
 import { clsx } from 'clsx';
+import type { JSX } from 'react';
 
 type TooltipProps<T extends ValidTag> = CustomTag<T> & {
-  tip: string | React.JSX.Element;
+  tip: string | JSX.Element;
   tooltipClassName?: string;
 };
 
@@ -15,7 +16,7 @@ export function Tooltip<T extends ValidTag = typeof DEFAULT_TAG>({
   className,
   tooltipClassName,
   ...rest
-}: TooltipProps<T>): React.JSX.Element {
+}: TooltipProps<T>): JSX.Element {
   const CustomTag: ValidTag = tag;
 
   return (
