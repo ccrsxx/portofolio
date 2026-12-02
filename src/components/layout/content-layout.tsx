@@ -14,7 +14,7 @@ import { Accent } from '@/components/ui/accent';
 import { formatDate } from '@/lib/format';
 import { convertContentTypeToPathContentType } from '@/lib/helper';
 import type { ContentSlugProps } from '@/lib/mdx';
-import type { Blog, Content, Project } from '@/lib/types/contents';
+import type { Content, Project } from '@/lib/types/contents';
 import type { JSX, ReactNode } from 'react';
 import { LuHistory } from 'react-icons/lu';
 
@@ -112,12 +112,12 @@ export function ContentLayout({
             </h2>
             <ul className='card-layout'>
               {contentIsBlog
-                ? (suggestedContents as Blog[]).map((suggestedContent) => (
+                ? suggestedContents.map((suggestedContent) => (
                     <li className='grid' key={suggestedContent.slug}>
                       <BlogCard {...suggestedContent} />
                     </li>
                   ))
-                : (suggestedContents as Project[]).map((suggestedContent) => (
+                : suggestedContents.map((suggestedContent) => (
                     <li key={suggestedContent.slug}>
                       <ProjectCard {...suggestedContent} />
                     </li>
