@@ -29,8 +29,6 @@ type ContentLayoutProps = {
     | 'bannerLink'
     | 'publishedAt'
     | 'description'
-    | 'bannerWidth'
-    | 'bannerHeight'
   > &
     Pick<Project, 'link' | 'github' | 'youtube' | 'category'>;
 };
@@ -40,15 +38,7 @@ export function ContentLayout({
   children,
   contentSlugProps
 }: ContentLayoutProps): React.JSX.Element {
-  const {
-    title,
-    bannerSrc,
-    bannerAlt,
-    bannerLink,
-    publishedAt,
-    bannerWidth,
-    bannerHeight
-  } = meta;
+  const { title, bannerSrc, bannerAlt, bannerLink, publishedAt } = meta;
 
   const { type, slug, readTime, lastUpdatedAt, suggestedContents } =
     contentSlugProps;
@@ -68,8 +58,6 @@ export function ContentLayout({
           wrapperClassName='mt-0.5 w-full'
           src={bannerSrc}
           alt={bannerAlt ?? title}
-          width={bannerWidth}
-          height={bannerHeight}
           customLink={bannerLink}
           disableAnimation
         />

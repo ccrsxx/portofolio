@@ -9,11 +9,17 @@ type LazyImageProps = ImageProps & {
   disableAnimation?: boolean;
 };
 
+/**
+ * Default base widht and height for images that don't have a specified width and height
+ * 72 rem = 1152 px
+ */
+export const DEFAULT_DIMENSION_SIZE = 1152;
+
 export function LazyImage({
   src,
   alt,
-  width,
-  height,
+  width = DEFAULT_DIMENSION_SIZE,
+  height = DEFAULT_DIMENSION_SIZE,
   className,
   wrapperClassName,
   disableAnimation,
@@ -43,10 +49,9 @@ export function LazyImage({
         }}
         className={clsx(
           className,
+          additionalAnimationStyle,
           'duration-500 hover:duration-300',
-          loading
-            ? `${additionalAnimationStyle} bg-border animate-pulse`
-            : `${additionalAnimationStyle} bg-transparent`
+          loading ? 'bg-border animate-pulse' : 'bg-transparent'
         )}
         src={src}
         alt={alt}

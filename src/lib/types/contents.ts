@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const contentFrontmatterSchema = z.strictObject({
+export const contentFrontmatterSchema = z.object({
   tags: z.array(z.string().trim().min(1)),
   title: z.string().trim().min(1),
   description: z.string().trim().min(1),
@@ -10,8 +10,6 @@ export const contentFrontmatterSchema = z.strictObject({
     .regex(/^\/assets\/(?:[\w-]+\/)*[\w-][\w.-]*\.(?:avif|jpe?g|png|webp)$/i, {
       error: 'Expected an AVIF, JPEG, PNG, or WebP path starting with /assets/'
     }),
-  bannerWidth: z.int().positive(),
-  bannerHeight: z.int().positive(),
   bannerAlt: z.string().optional(),
   bannerLink: z.url().optional()
 });

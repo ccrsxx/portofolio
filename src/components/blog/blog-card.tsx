@@ -20,10 +20,8 @@ export function BlogCard({
   readTime,
   bannerSrc,
   bannerAlt,
-  bannerWidth,
   publishedAt,
   description,
-  bannerHeight,
   views: _views,
   bannerLink: _bannerLink,
   isTagSelected
@@ -41,8 +39,6 @@ export function BlogCard({
               src={bannerSrc}
               alt={bannerAlt}
               title={bannerAlt}
-              width={bannerWidth}
-              height={bannerHeight}
               disableAnimation
             />
           </MorphTransition>

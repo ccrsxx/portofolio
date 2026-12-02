@@ -10,9 +10,7 @@ export function ProjectCard({
   title,
   bannerSrc,
   bannerAlt,
-  description,
-  bannerWidth,
-  bannerHeight
+  description
 }: Omit<Project, 'readTime' | 'publishedAt'>): React.JSX.Element {
   return (
     <article className='grid' key={title}>
@@ -26,8 +24,6 @@ export function ProjectCard({
             className='h-36 w-full object-cover'
             src={bannerSrc}
             alt={bannerAlt ?? title}
-            width={bannerWidth}
-            height={bannerHeight}
             disableAnimation
           />
         </MorphTransition>
