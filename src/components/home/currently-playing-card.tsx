@@ -114,7 +114,7 @@ export function CurrentlyPlayingCard(
                 {albumImageUrl && (
                   <LazyImage
                     wrapperClassName='shrink-0 rounded-md'
-                    className='main-border size-16'
+                    className='main-border size-16 object-cover'
                     title={albumName}
                     src={albumImageUrl}
                     alt={albumName as string}
