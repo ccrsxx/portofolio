@@ -9,7 +9,7 @@ import { fetcher } from '@/lib/fetcher';
 import type { CloudflareTurnstileStatus } from '@/lib/types/cloudflare';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
-import { useRef, useState, type JSX } from 'react';
+import { useEffect, useRef, useState, type JSX } from 'react';
 import { useForm } from 'react-hook-form';
 import z from 'zod';
 
@@ -45,10 +45,16 @@ export default function ContactClient(): JSX.Element {
     reset,
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors, isSubmitSuccessful }
   } = useForm<CreateContactSchema>({
     resolver: zodResolver(createContactSchema)
   });
+
+  useEffect(() => {
+    if (isSubmitSuccessful) {
+      reset();
+    }
+  }, [isSubmitSuccessful, reset]);
 
   const onSubmit = async (data: CreateContactSchema): Promise<void> => {
     if (!turnstileRef.current) return;
@@ -77,7 +83,6 @@ export default function ContactClient(): JSX.Element {
         type: 'success',
         message: 'Message sent successfully! I will get back to you soon.'
       });
-      reset();
     } catch (err) {
       console.error('contact form submit error', err);
 
