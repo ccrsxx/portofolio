@@ -37,9 +37,17 @@ export default tseslint.config([
         }
       ],
       'jsx-quotes': ['error', 'prefer-single'],
-      'linebreak-style': ['error', 'unix'],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'comma-dangle': ['error', 'never'],
+      'linebreak-style': ['error', 'unix'],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "TSQualifiedName[left.name='React']",
+          message:
+            "Do not use the global `React.` namespace for types. Import the type directly from 'react'."
+        }
+      ],
       'no-unused-expressions': 'error',
       'no-constant-binary-expression': 'error',
 
